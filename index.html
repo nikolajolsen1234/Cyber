@@ -156,6 +156,8 @@ details.li::after{display:none}.row{gap:12px}.row.duo>.pick{width:calc(50% - 20p
 /* Fuld skærm: glasset går helt op bag uret og ned til kanten */
 :root{--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)}
 main{padding-top:calc(22px + var(--st))}.top{height:calc(74px + var(--st));padding-top:calc(14px + var(--st));-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}.hd,.back:has(+.story){top:calc(8px + var(--st))}.dock{padding-bottom:max(14px,calc(var(--sb) - 6px))}main{padding-bottom:calc(130px + var(--sb))}
+.vh{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.vh+.shelf{margin-top:0}
+.tabs button{font-size:11px;row-gap:1px}.tabs svg{width:29px;height:29px;stroke-width:1.8}#find svg{width:28px;height:28px}
 @media(prefers-reduced-transparency:reduce){:root{--glass:#f4f5f7;--bar:#fff}.amb i{display:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -163,7 +165,7 @@ main{padding-top:calc(22px + var(--st))}.top{height:calc(74px + var(--st));paddi
 <body>
 <div id="shell"><div class="amb" id="amb" aria-hidden="true"><i></i><i></i><i></i></div>
 <div class="top" id="top" aria-hidden="true"></div>
-<div id="sc"><main id="app"><h1>Cyber</h1><p class="mut">Henter…</p></main></div>
+<div id="sc"><main id="app"><h1 class="vh">Cyber</h1><p class="mut">Henter…</p></main></div>
 <div class="dock"><div class="nav"><nav class="tabs" aria-label="Faner"><div id="tabs"><i id="lens"></i>
 <button data-t="idag"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v7.500a1.500 1.500 0 0 1-1.500 1.500H15v-5.500H9V20H5.500A1.500 1.500 0 0 1 4 18.500z"/></svg><span>Hjem</span></button>
 <button data-t="nyt"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-8 8H4l1.6-3A8 8 0 1 1 20 12z"/><path d="M8.5 10.5h7M8.5 14h4"/></svg><span>Nyt</span></button>
@@ -221,7 +223,7 @@ const newsRow=([n,k])=>'<button class="sr'+(isSeen(k)?' read':'')+'" data-k="'+k
 function idag(){
   const d=new Date(),all=(news?.items||[]).map((n,k)=>[n,k]),top=all.filter(([n])=>n.level===1),rest=c=>all.filter(([n])=>n.level!==1&&c.includes(n.cat)),W=all.filter(([n])=>n.word);
   const part=(t,c,go)=>{const a=rest(c);return a.length?shelf(t,go)+cols(a,newsRow):''};
-  draw('<h1>Hjem</h1>'+(top.length?shelf('Vigtigst nu','alt')+'<div class="row duo">'+top.map(([n,k],p)=>'<button class="pick c-'+(CAT[n.cat]?n.cat:'cyber')+(isSeen(k)?' read':'')+'" style="--p:'+p%5+'" data-k="'+k+'"><small>'+esc((CAT[n.cat]||CAT.cyber)[0])+'</small><b>'+esc(n.title)+'</b><small>'+esc(src(n))+'</small></button>').join('')+'</div>':'')+
+  draw('<h1 class="vh">Hjem</h1>'+(top.length?shelf('Vigtigst nu','alt')+'<div class="row duo">'+top.map(([n,k],p)=>'<button class="pick c-'+(CAT[n.cat]?n.cat:'cyber')+(isSeen(k)?' read':'')+'" style="--p:'+p%5+'" data-k="'+k+'"><small>'+esc((CAT[n.cat]||CAT.cyber)[0])+'</small><b>'+esc(n.title)+'</b><small>'+esc(src(n))+'</small></button>').join('')+'</div>':'')+
   part('Cyber',['cyber'],'cyber')+
   (rest(['geo']).length?shelf('Geopolitik','geo')+'<div class="row">'+rest(['geo']).map(([n,k])=>'<button class="wide'+(isSeen(k)?' read':'')+'" data-k="'+k+'"><b>'+esc(n.title)+'</b><span>'+esc(n.text)+'</span><small>'+esc(src(n))+'</small></button>').join('')+'</div>':'')+
   (rest(['dk','sea']).length?shelf('Danmark og til søs')+'<div class="pack">'+rest(['dk','sea']).map(newsRow).join('')+'</div>':'')+
