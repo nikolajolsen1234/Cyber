@@ -224,7 +224,7 @@ const shelf=(t,go='')=>go?'<button class="shelf" data-go="'+go+'">'+t+'</button>
 const newsRow=([n,k])=>'<button class="sr'+(isSeen(k)?' read':'')+'" data-k="'+k+'"><span><b>'+esc(n.title)+'</b><small>'+esc(src(n))+'</small></span></button>';
 function idag(){
   const d=new Date(),all=(news?.items||[]).map((n,k)=>[n,k]),top=all.filter(([n])=>n.level===1),rest=c=>all.filter(([n])=>n.level!==1&&c.includes(n.cat)),W=all.filter(([n])=>n.word);
-  const part=(t,c,go)=>{const a=rest(c);return a.length?shelf(t,go)+cols(a,newsRow):''};
+  const part=(t,c,go)=>{const a=rest(c);return a.length?shelf(t,go)+'<div class="pack">'+a.map(newsRow).join('')+'</div>':''};
   draw('<h1 class="vh">Hjem</h1>'+(top.length?shelf('Vigtigst nu','alt')+'<div class="row duo">'+top.map(([n,k],p)=>'<button class="pick c-'+(CAT[n.cat]?n.cat:'cyber')+(isSeen(k)?' read':'')+'" style="--p:'+p%5+'" data-k="'+k+'"><small>'+esc((CAT[n.cat]||CAT.cyber)[0])+'</small><b>'+esc(n.title)+'</b><small>'+esc(src(n))+'</small></button>').join('')+'</div>':'')+
   part('Cyber',['cyber'],'cyber')+
   (rest(['geo']).length?shelf('Geopolitik','geo')+'<div class="row">'+rest(['geo']).map(([n,k])=>'<button class="wide'+(isSeen(k)?' read':'')+'" data-k="'+k+'"><b>'+esc(n.title)+'</b><span>'+esc(n.text)+'</span><small>'+esc(src(n))+'</small></button>').join('')+'</div>':'')+
