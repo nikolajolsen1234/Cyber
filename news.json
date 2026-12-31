@@ -1,0 +1,435 @@
+{
+ "date": "2026-12-31b",
+ "updated": "Torsdag d. 31. december 2026, kl. 12",
+ "headline": "Gemini-kode stjålet, og kryptering skal skiftes hurtigere",
+ "items": [
+  {
+   "level": 1,
+   "cat": "cyber",
+   "when": "29. dec",
+   "title": "Hackere stjal kode fra Googles Gemini 4",
+   "text": "En ukendt angriber kom ind i et testmiljø i juledagene og kopierede kode fra to modeller.",
+   "more": [
+    "Vejen ind var en fejl, der involverede en medarbejders login. Det skete 24. og 25. december, og det ramte modellerne Hydrogen og Carbon.",
+    "Google ser ingen tegn på adgang til kundedata eller på, at modellerne er ændret. Google har ikke sagt præcist, hvor meget der er taget."
+   ],
+   "why": "AI-modeller er blevet mål på linje med statshemmeligheder. Og selv Google kan rammes gennem ét login i et testmiljø.",
+   "word": [
+    "Credential",
+    "Det, du beviser din identitet med: kodeord, nøgle eller token."
+   ],
+   "sources": [
+    {
+     "name": "The Guardian via AOL",
+     "url": "https://www.aol.com/articles/google-says-hackers-stole-code-161223000.html"
+    },
+    {
+     "name": "Google",
+     "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/"
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "cat": "cyber",
+   "when": "31. dec",
+   "title": "USA: Skift udbredt kryptering ud nu",
+   "text": "AI har fundet svagheder i matematikken bag flere krypteringsmetoder. NSA og andre myndigheder vil have dem udfaset hurtigere.",
+   "more": [
+    "Mest udsat er DSA, gamle Diffie-Hellman-grupper og parringsbaserede kurver. Derefter kommer P-256 og Ed25519.",
+    "Fundene kommer fra OpenAI og Anthropic, som holder metoderne hemmelige. Standardorganet NIST vil forbyde de små kurver til nye formål fra 2028."
+   ],
+   "why": "Den slags kryptering sidder i hjemmesider, VPN og SSH overalt. At skifte den ud bliver et kæmpe job for cyberfolk de næste år.",
+   "word": [
+    "Post-kvante-kryptering",
+    "Kryptering, der også skal kunne modstå kvantecomputere. Forkortes PQC."
+   ],
+   "sources": [
+    {
+     "name": "SecurityWeek",
+     "url": "https://securityweek.com/us-government-names-crypto-algorithms-at-risk-from-ai-discoveries"
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "cat": "geo",
+   "when": "29.–30. dec",
+   "title": "FN-chefen: USA's angreb på Cuba brød folkeretten",
+   "text": "Sikkerhedsrådet holdt hastemøde efter amerikanske angreb på Cuba, men vedtog ingenting.",
+   "more": [
+    "USA forsvarer angrebet som et svar på cubansk droneudvikling. Storbritannien og Frankrig afviste at støtte det, og Kina og Rusland fordømte det.",
+    "Trump siger, at der er gode samtaler i gang med folk på Cuba, uden at sige hvem."
+   ],
+   "why": "NATO-lande er offentligt uenige om en amerikansk militæraktion. Den slags splittelse bliver tit udnyttet i påvirkningskampagner.",
+   "sources": [
+    {
+     "name": "FN",
+     "url": "https://www.un.org/sg/en/content/sg/statements/2026-12-29/secretary-generals-remarks-the-security-council-cuba"
+    },
+    {
+     "name": "Reuters via TimesLIVE",
+     "url": "https://www.timeslive.co.za/news/world/2026-12-29-watch-uk-and-france-break-with-us-at-security-council-over-cuba-strikes/"
+    },
+    {
+     "name": "BBC",
+     "url": "https://www.bbc.co.uk/news/articles/cm4gg0p7ljnyo"
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "cat": "geo",
+   "when": "30. dec",
+   "title": "Rusland angreb Ukraines energi timer før våbenhvile",
+   "text": "Omkring 350 droner og mange missiler ramte natten til onsdag. Derefter skulle en våbenhvile på 48 timer begynde.",
+   "more": [
+    "Tallene kommer fra ukrainske myndigheder. Strømmen gik i Kryvyj Rih, hvor 223 minearbejdere sad fast under jorden.",
+    "Russiske myndigheder siger, at et ukrainsk angreb samme dag dræbte 10 i byen Lgov i Kursk-regionen. Parterne skal også udveksle 1.400 fanger."
+   ],
+   "why": "Energinet er mål både for missiler og for hackere. Ukraine er stedet, hvor man ser de to ting brugt sammen.",
+   "sources": [
+    {
+     "name": "France 24",
+     "url": "https://www.france24.com/en/europe/20261230-russian-missile-attack-hits-kyiv-hours-before-new-year-ceasefire"
+    },
+    {
+     "name": "The Guardian",
+     "url": "https://www.theguardian.com/world/2026/dec/30/ukraine-war-briefing-russian-air-strikes-hit-kyiv-ahead-of-new-year-ceasefire"
+    },
+    {
+     "name": "The Moscow Times",
+     "url": "https://www.themoscowtimes.com/2026/12/30/at-least-10-killed-in-ukrainian-strike-on-kursk-region-a812641"
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "cat": "cyber",
+   "when": "30. dec",
+   "title": "Frankrigs parlament hacket i bølge af angreb",
+   "text": "Nationalforsamlingens side blev ændret og taget offline. Premierministeren kalder bølgen uden fortilfælde.",
+   "more": [
+    "En portal til parlamentsvalg blev også ramt.",
+    "Sébastien Lecornu siger, at AI gør det muligt at angribe i industriel skala. Der er dog ikke vist offentlige beviser for, at AI blev brugt mod parlamentet."
+   ],
+   "why": "At ændre en forside kræver sjældent meget, men det rammer tilliden. Især når valgsider også er mål.",
+   "word": [
+    "Defacement",
+    "Når en angriber udskifter indholdet på en hjemmeside, som digital graffiti."
+   ],
+   "sources": [
+    {
+     "name": "France 24",
+     "url": "https://www.france24.com/en/france/20261230-french-pm-lecornu-blames-ai-wave-cyberattacks-after-parliament-site-hit"
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "cat": "sea",
+   "when": "29.–30. dec",
+   "title": "Skibe ramt ved Hormuz og i Rødehavet",
+   "text": "Ukendte projektiler ramte to tankskibe i Hormuzstrædet, et bilskib i Omanbugten og et tankskib ved et saudisk raffinaderi.",
+   "more": [
+    "Tankskibenes besætninger er meldt i god behold.",
+    "Houthierne siger, at de har angrebet saudiske energianlæg. Hvem der ramte skibet ved Jazan, er uklart."
+   ],
+   "why": "To af verdens vigtigste sejlruter er under pres samtidig. Det rammer oliepriser, fragt og de flåder, der skal beskytte skibene.",
+   "sources": [
+    {
+     "name": "Reuters via The Star",
+     "url": "https://www.thestar.com.my/news/world/2026/12/30/projectile-hits-vehicle-carrier-in-gulf-of-oman-ukmto-says"
+    },
+    {
+     "name": "Al Jazeera",
+     "url": "https://www.aljazeera.com/news/2026/12/30/yemens-houthis-claim-attacks-on-saudi-energy-sites-warn-red-sea-ports"
+    },
+    {
+     "name": "The National",
+     "url": "https://www.thenationalnews.com/news/mena/2026/12/30/tanker-at-aramco-refinery-struck-by-projectile-ukmto-says/"
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "cat": "dk",
+   "when": "28. dec",
+   "title": "28.000 Matas-kunder ramt af sikkerhedsbrud",
+   "text": "Bruddet skete 18. december og blev stoppet næste morgen. Det er et af flere store danske brud i december.",
+   "more": [
+    "Hos Salling Group kan op mod 175.000 nuværende og tidligere ansatte være berørt.",
+    "Et separat læk hos leverandøren Sprinting Software ramte kunder, der havde bestilt mad ud af huset i føtex og Bilka."
+   ],
+   "why": "Lækkede kontaktoplysninger bliver til målrettet phishing. Vær ekstra skeptisk over for beskeder fra butikker lige nu.",
+   "sources": [
+    {
+     "name": "TV 2",
+     "url": "https://nyheder.tv2.dk/live/tech/2026-10-07-cyberangreb-i-danmark"
+    },
+    {
+     "name": "Salling Group",
+     "url": "https://sallinggroup.com/nyheder/salling-group-udsat-for-hackerangreb/15368184"
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "cat": "dk",
+   "when": "28. dec",
+   "title": "30.000 rejsebookinger hacket hos SunCircle",
+   "text": "Kunder hos Århus Charter, SunCharter og Primo Tours kan have fået lækket fødselsdato, adresse og kontaktoplysninger.",
+   "more": [
+    "Direktøren siger, at betalingsoplysninger, personnumre og pasnumre ikke er ramt. Hver booking kan dække flere personer.",
+    "Bruddet skete hos en systemleverandør og blev opdaget juleaftensdag."
+   ],
+   "why": "Firmaet blev ramt gennem sin leverandør. Du er kun så sikker som det svageste led, du deler data med.",
+   "word": [
+    "Supply chain-angreb",
+    "Når hackere kommer ind gennem en leverandør i stedet for direkte."
+   ],
+   "sources": [
+    {
+     "name": "TV 2",
+     "url": "https://nyheder.tv2.dk/samfund/2026-12-28-rejsekoncern-hacket-30000-bookinger-laekket"
+    },
+    {
+     "name": "TV Midtvest",
+     "url": "https://www.tvmidtvest.dk/ringkoebing-skjern/vestjysk-rejseselskab-udsat-for-hackerangreb-c020c"
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "cat": "cyber",
+   "when": "31. dec",
+   "title": "Også Anthropic blev forsøgt hacket",
+   "text": "Forsøget lignede angrebet på Google, men blev stoppet, oplyser en kilde til Reuters.",
+   "more": [
+    "Der er ifølge kilden ikke tegn på, at kode, data eller modeller er taget. Om det er samme gruppe, vides ikke."
+   ],
+   "why": "Ligner to angreb hinanden på samme tid, kan det være en kampagne mod en hel branche.",
+   "sources": [
+    {
+     "name": "Reuters via U.S. News",
+     "url": "https://money.usnews.com/investing/news/articles/2026-12-30/exclusive-anthropic-saw-unsuccessful-hacking-attempts-around-same-time-as-google-ai-breach-source-says"
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "cat": "sea",
+   "when": "28. dec",
+   "title": "Russiske tankskibe kredsede ved kabel til Færøerne",
+   "text": "To skibe fra den russiske skyggeflåde lå i juledagene nær søkablet Shefa-2 mellem Færøerne og Shetland.",
+   "more": [
+    "Skibene hedder Listiga og Prisma og er på sanktionslister. Sporingsdata viser, at de bevægede sig i takt og nærmede sig kablet samtidig.",
+    "Der er ikke meldt om skader på kablet denne gang. Det leverer internet til Shetland og Orkney og er blevet beskadiget tre gange de seneste år."
+   ],
+   "why": "Søkabler bærer det meste af verdens data og er svære at bevogte. Det her er i Rigsfællesskabets baghave.",
+   "word": [
+    "AIS",
+    "Det signal, skibe sender med navn og position. Slukkes det, sejler skibet i mørke."
+   ],
+   "sources": [
+    {
+     "name": "The Shetland Times",
+     "url": "https://www.shetlandtimes.co.uk/news/suspicious-behaviour-russian-shadow-fleet-lingers-near-s-453667/"
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "cat": "geo",
+   "when": "29. dec",
+   "title": "Polen: Dronen, der eksploderede, var russisk",
+   "text": "Premierminister Tusk afviser dermed Putins benægtelse af hændelsen 26. december.",
+   "more": [
+    "Finland fik en undskyldning fra Putin efter en missilkrænkelse. Polen fik ingen, og Tusk ser det som et forsøg på at splitte NATO."
+   ],
+   "why": "Det er hybridkrig i praksis: små hændelser, der tester, om alliancen reagerer samlet.",
+   "word": [
+    "Hybridkrig",
+    "Pres under grænsen for åben krig: droner, cyberangreb, sabotage og desinformation."
+   ],
+   "sources": [
+    {
+     "name": "France 24",
+     "url": "https://www.france24.com/en/europe/20261229-poland-tusk-warns-russian-attempts-divide-nato-airspace-violations"
+    },
+    {
+     "name": "The Independent",
+     "url": "https://www.independent.co.uk/news/world/europe/russia-nato-allies-airspace-violations-b3109599.html"
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "cat": "geo",
+   "when": "29. dec",
+   "title": "Trump overvejer nye angreb på Iran",
+   "text": "USA's vicepræsident mødte Israels sikkerhedsrådgiver. Iran har ikke svaret på et forslag om direkte samtaler.",
+   "more": [
+    "Axios skriver, at Trump stadig overvejer at genoptage større kamphandlinger i de kommende uger."
+   ],
+   "why": "Iranske hackergrupper har før svaret igen digitalt, når konflikten spidser til.",
+   "sources": [
+    {
+     "name": "Axios",
+     "url": "https://www.axios.com/2026/12/29/vance-iran-war-meeting-israel"
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "cat": "cyber",
+   "when": "Baggrund, 17. dec",
+   "title": "Rekord: over 1.500 cyberangreb i november",
+   "text": "The Economist har talt angreb omtalt i medierne. Tallet er syv gange så højt som året før.",
+   "more": [
+    "Oktober fik øgenavnet \"Black October\", men november lå 64 procent højere.",
+    "Optællingen bygger på nyhedsomtale, så den viser også, hvor meget medierne skriver om emnet."
+   ],
+   "why": "Tallet forklarer, hvorfor alle pludselig mangler cyberfolk.",
+   "sources": [
+    {
+     "name": "The Economist",
+     "url": "https://www.threads.com/@theeconomist/post/DhGD5gvFOMf/more-than-cyber-attacks-were-reported-in-november-a-rise-from-black-october-and/"
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "cat": "dk",
+   "when": "Baggrund, 10. dec",
+   "title": "Truslen om ødelæggende cyberangreb mod Danmark er høj",
+   "text": "Styrelsen for Samfundssikkerhed kalder cybertruslen en af de største sikkerhedstrusler mod landet.",
+   "more": [
+    "Truslen fra cyberkriminalitet og cyberspionage ligger på det højeste niveau. Forsøg på datatyveri, ransomware og DDoS mod danske organisationer er meget sandsynlige.",
+    "Styrelsen peger blandt andet på statslige hackere fra Rusland, Kina og Iran."
+   ],
+   "why": "Det her er grundlaget for meget af det, dansk cyberforsvar arbejder ud fra. Godt at kende.",
+   "word": [
+    "Wiper",
+    "Malware, der sletter data for altid. Den vil ikke have penge, kun ødelægge."
+   ],
+   "sources": [
+    {
+     "name": "SAMSIK",
+     "url": "https://samsik.dk/artikler/2026/12/ny-vurdering-cybertruslen-er-en-af-danmarks-stoerste-sikkerhedstrusler/"
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "cat": "sea",
+   "when": "Baggrund, 2026",
+   "title": "GPS-jamming er blevet hverdag i Østersøen",
+   "text": "Både skibe og fly er ramt, og problemet har spredt sig.",
+   "more": [
+    "Litauens telemyndighed siger, at Rusland har fået markant flere antenner til at sende falske GPS-signaler siden starten af 2025."
+   ],
+   "why": "Det er tæt på dansk farvand. Et skib skal kunne navigere, også når GPS lyver.",
+   "word": [
+    "Jamming",
+    "Støj, der overdøver et signal. Spoofing er en falsk udgave af signalet."
+   ],
+   "sources": [
+    {
+     "name": "Foreign Policy",
+     "url": "https://foreignpolicy.com/2026/06/01/gps-jamming-hormuz-russia-baltic-aviation-shipping-trade/?tpcc=recirc_trending062921"
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "cat": "geo",
+   "when": "30. dec",
+   "title": "Tyrkiet har sendt russiske S-400-missiler ud af landet",
+   "text": "Luftforsvaret har i årevis givet strid med USA. Hvor det er sendt hen, er ikke oplyst.",
+   "more": [
+    "Det kan åbne for køb af amerikanske F-35-fly, men udenrigsminister Rubio skal først godkende over for Kongressen."
+   ],
+   "why": "Et NATO-land rykker væk fra russisk udstyr. Det ændrer balancen i alliancens sydøstlige hjørne.",
+   "sources": [
+    {
+     "name": "Al Jazeera",
+     "url": "https://www.aljazeera.com/news/2026/12/30/turkiye-says-russian-made-s-400-missile-systems-leave-the-country"
+    },
+    {
+     "name": "Reuters via JPost",
+     "url": "https://www.jpost.com/international/article-919777"
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "cat": "cyber",
+   "when": "29. dec",
+   "title": "Anthropic fjerner skjult modul fra Claude Desktop",
+   "text": "Modulet indsamlede oplysninger fra nogle brugeres computere og blev opdaget af uafhængige forskere.",
+   "more": [
+    "Anthropic kalder det en test mod svindel. Den kørte på under 10 procent af flere typer konti.",
+    "Firmaet siger, at chats og dokumenter ikke blev læst, og at de indsamlede data slettes. Det erkender også, at koden var bredere end nødvendigt."
+   ],
+   "why": "Spørg altid, hvad en app samler ind, også når du kan lide firmaet bag.",
+   "word": [
+    "Fingerprinting",
+    "At genkende en enhed på dens særlige kombination af indstillinger."
+   ],
+   "sources": [
+    {
+     "name": "The Guardian via FinWire",
+     "url": "https://finwire.io/news/business-news/anthropic-turns-off-cybersecurity-test-after-ai-scanned-users-desktops"
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "cat": "dk",
+   "when": "Baggrund, 17. dec",
+   "title": "Hackere fik kundedata fra Danske Bank",
+   "text": "Omkring 430 kunder blev ramt gennem bankens system til at booke møder.",
+   "more": [
+    "Det skrev Børsen først. Cirka 280 af kunderne er i Danmark.",
+    "Der kan være tale om navn, kontaktoplysninger og personnummer. Konti og investeringer blev ikke ramt."
+   ],
+   "why": "Hovedsystemet var sikkert, men en lille bookingside var ikke. Angribere leder efter den slags sidedøre.",
+   "word": [
+    "Angrebsflade",
+    "Alle de steder, hvor en angriber kan prøve at komme ind."
+   ],
+   "sources": [
+    {
+     "name": "TV 2 med Børsen",
+     "url": "https://nyheder.tv2.dk/live/kort-nyt/danske-bank-hacket?entry=4d9bfa9b-e143-4416-af11-42faba008fae"
+    },
+    {
+     "name": "MarketScreener med Børsen",
+     "url": "https://www.marketscreener.com/news/borsen-danske-bank-hit-by-cyberattack-approximately-430-customers-affected-ce7850dddb8df526"
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "cat": "geo",
+   "when": "30. dec",
+   "title": "Kina næsten færdig med landingsbane i omstridt hav",
+   "text": "Banen på Antelope Reef er knap tre kilometer og ventes klar i 2027.",
+   "more": [
+    "Kinas militær patruljerede samme dag ved Scarborough-revet, som også er omstridt."
+   ],
+   "why": "En landingsbane på et rev er en fast base. Det flytter grænsen for, hvem der kontrollerer sejlruterne.",
+   "sources": [
+    {
+     "name": "The Guardian",
+     "url": "https://www.theguardian.com/world/2026/dec/30/china-nearing-completion-military-runway-disputed-south-china-sea"
+    },
+    {
+     "name": "Reuters via Straits Times",
+     "url": "https://www.straitstimes.com/asia/east-asia/china-holds-naval-air-patrols-around-disputed-scarborough-shoal"
+    }
+   ]
+  }
+ ]
+}
