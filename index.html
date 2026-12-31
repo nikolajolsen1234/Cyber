@@ -156,6 +156,7 @@ details.li::after{display:none}.row{gap:12px}.row.duo>.pick{width:calc(50% - 20p
 /* Fuld skærm: glasset går helt op bag uret og ned til kanten */
 :root{--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)}
 main{padding-top:calc(22px + var(--st))}.top{height:calc(74px + var(--st));padding-top:calc(14px + var(--st));-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}.hd,.back:has(+.story){top:calc(8px + var(--st))}.dock{padding-bottom:max(14px,calc(var(--sb) - 6px))}main{padding-bottom:calc(130px + var(--sb))}
+#ptr{position:absolute;top:calc(12px + var(--st));left:50%;margin-left:-13px;width:26px;height:26px;opacity:0;pointer-events:none}#ptr svg{display:block;width:26px;height:26px;fill:none;stroke:#7b8190;stroke-width:2.4;stroke-linecap:round;stroke-dasharray:56.5;stroke-dashoffset:56.5;transform:rotate(-90deg)}#ptr.spin{opacity:1!important;animation:ptr .8s linear infinite}#ptr.spin svg{stroke-dashoffset:16!important}@keyframes ptr{to{transform:rotate(1turn)}}#sc.back0{transition:transform .38s cubic-bezier(.2,.9,.3,1)}
 .vh{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.vh+.shelf{margin-top:0}
 .tabs button{font-size:11px;row-gap:1px}.tabs svg{width:29px;height:29px;stroke-width:1.8}#find svg{width:28px;height:28px}
 @media(prefers-reduced-transparency:reduce){:root{--glass:#f4f5f7;--bar:#fff}.amb i{display:none}}
@@ -165,6 +166,7 @@ main{padding-top:calc(22px + var(--st))}.top{height:calc(74px + var(--st));paddi
 <body>
 <div id="shell"><div class="amb" id="amb" aria-hidden="true"><i></i><i></i><i></i></div>
 <div class="top" id="top" aria-hidden="true"></div>
+<div id="ptr" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/></svg></div>
 <div id="sc"><main id="app"><h1 class="vh">Cyber</h1><p class="mut">Henter…</p></main></div>
 <div class="dock"><div class="nav"><nav class="tabs" aria-label="Faner"><div id="tabs"><i id="lens"></i>
 <button data-t="idag"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v7.500a1.500 1.500 0 0 1-1.500 1.500H15v-5.500H9V20H5.500A1.500 1.500 0 0 1 4 18.500z"/></svg><span>Hjem</span></button>
@@ -402,10 +404,36 @@ function logs(practice){
 }
 
 /* Start */
-async function loadNews(){try{const r=await fetch('news.json?d='+Date.now(),{cache:'no-store'});const n=await r.json();if(Array.isArray(n.items)){n.items.sort((a,b)=>(a.level||3)-(b.level||3));news=n}}catch(e){}}
-async function loadQuiz(){try{Q=await(await fetch('quiz.json')).json()}catch(e){}}
-let opened=day();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&opened!==day()){opened=day();loadNews().then(()=>go('idag'))}});
-Promise.all([loadNews(),loadQuiz()]).then(()=>go('idag'));
+async function loadNews(){try{const r=await fetch('news.json?d='+Date.now(),{cache:'no-store'});const n=await r.json();if(Array.isArray(n.items)){n.items.sort((a,b)=>(a.level||3)-(b.level||3));news=n;return true}}catch(e){}return false}
+async function loadQuiz(o){try{const q=await(await fetch('quiz.json',o)).json();if(Array.isArray(q))Q=q}catch(e){}}
+/* Ny udgave? Sammenlign det, der kører nu, med det, der ligger på nettet */
+const HERE=location.pathname,mine=[document.currentScript.textContent,document.querySelector('style').textContent];
+const get=(u,cache)=>fetch(u,{cache}).then(r=>{if(!r.ok)throw 0;return r.text()});
+async function newer(){try{const old=await get('data.js','force-cache'),[h,d]=await Promise.all([get(HERE,'reload'),get('data.js','reload')]);return h.includes('id="app"')&&(d!==old||!mine.every(t=>h.includes(t)))}catch(e){return false}}
+const ses=(k,v)=>{try{if(v===undefined){const x=sessionStorage.getItem(k);sessionStorage.removeItem(k);return x}sessionStorage.setItem(k,v)}catch(e){}};
+const restart=()=>{ses('cy-tab',tab);location.reload()};
+const atRoot=()=>TAB.includes(tab)&&ROOT.some(f=>app.classList.contains('fx-'+f));
+let busy=false,checked=Date.now();
+async function refresh(){busy=true;checked=Date.now();const was=JSON.stringify(news),[ok,nu]=await Promise.all([loadNews(),newer(),loadQuiz({cache:'reload'}),new Promise(r=>setTimeout(r,600))]);busy=false;
+  if(nu)return restart();if(ok&&atRoot())go(tab);toast(!ok?'Ingen forbindelse. Prøv igen':JSON.stringify(news)!==was?'Nye nyheder hentet':'Alt er opdateret')}
+{ /* træk ned fra toppen for at opdatere */
+  const P=$('#ptr'),ring=P.firstElementChild,NEED=64;let y0=null,x0=0,pull=0,live=false;
+  const show=d=>{const p=Math.min(1,d/NEED);P.style.opacity=p;ring.style.strokeDashoffset=56.5-p*46};
+  const rest=()=>{SC.classList.add('back0');SC.style.transform='';P.classList.remove('spin');show(0);setTimeout(()=>SC.classList.remove('back0'),400)};
+  SC.addEventListener('touchstart',e=>{y0=null;if(busy||e.touches.length>1||SC.scrollTop>0||!atRoot())return;y0=e.touches[0].clientY;x0=e.touches[0].clientX;pull=0;live=false},{passive:true});
+  SC.addEventListener('touchmove',e=>{if(y0==null)return;const dy=e.touches[0].clientY-y0,dx=Math.abs(e.touches[0].clientX-x0);
+    if(!live){if(dy<=0&&dx<4&&dy>-4)return;if(dy<=dx){y0=null;return}live=true}
+    pull=Math.max(0,Math.min(110,dy*.5));if(e.cancelable){e.preventDefault();SC.style.transform=pull?'translateY('+pull+'px)':''}show(pull)},{passive:false});
+  const end=c=>{if(y0==null)return;y0=null;if(!live)return;if(c||pull<NEED)return rest();
+    SC.classList.add('back0');SC.style.transform='translateY(54px)';P.classList.add('spin');refresh().finally(rest)};
+  SC.addEventListener('touchend',()=>end(false));SC.addEventListener('touchcancel',()=>end(true));
+}
+/* Når appen åbnes igen, henter den selv nyt i stilhed */
+let opened=day(),touched=false;addEventListener('pointerdown',()=>touched=true,{once:true});
+document.addEventListener('visibilitychange',async()=>{if(document.hidden||busy||Date.now()-checked<3e5&&opened===day())return;checked=Date.now();const nyDag=opened!==day(),was=JSON.stringify(news);opened=day();
+  const nu=await newer();if(nu&&atRoot()&&SC.scrollTop<=0)return restart();await loadNews();if(atRoot()&&SC.scrollTop<=0&&(nyDag||JSON.stringify(news)!==was))go(nyDag?'idag':tab)});
+const start=ses('cy-tab');
+Promise.all([loadNews(),loadQuiz()]).then(()=>{go(TAB.includes(start)?start:'idag');if(start)toast('Appen er opdateret');else newer().then(n=>{if(n&&!touched)restart()})});
 }
 </script>
 </body>
