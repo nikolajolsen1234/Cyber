@@ -417,14 +417,15 @@ let busy=false,checked=Date.now();
 async function refresh(){busy=true;checked=Date.now();const was=JSON.stringify(news),[ok,nu]=await Promise.all([loadNews(),newer(),loadQuiz({cache:'reload'}),new Promise(r=>setTimeout(r,600))]);busy=false;
   if(nu)return restart();if(ok&&atRoot())go(tab);toast(!ok?'Ingen forbindelse. Prøv igen':JSON.stringify(news)!==was?'Nye nyheder hentet':'Alt er opdateret')}
 { /* træk ned fra toppen for at opdatere */
-  const P=$('#ptr'),ring=P.firstElementChild,NEED=64;let y0=null,x0=0,pull=0,live=false;
+  const P=$('#ptr'),ring=P.firstElementChild,FREE=60,NEED=130;let y0=null,x0=0,pull=0,live=false,t0=0,moved=0; /* FREE: fingerens frie stykke uden ring. NEED: resten, før den opdaterer */
+  SC.addEventListener('scroll',()=>moved=Date.now(),{passive:true});
   const show=d=>{const p=Math.min(1,d/NEED);P.style.opacity=p;ring.style.strokeDashoffset=56.5-p*46};
   const rest=()=>{SC.classList.add('back0');SC.style.transform='';P.classList.remove('spin');show(0);setTimeout(()=>SC.classList.remove('back0'),400)};
-  SC.addEventListener('touchstart',e=>{y0=null;if(busy||e.touches.length>1||SC.scrollTop>0||!atRoot())return;y0=e.touches[0].clientY;x0=e.touches[0].clientX;pull=0;live=false},{passive:true});
+  SC.addEventListener('touchstart',e=>{y0=null;if(busy||e.touches.length>1||SC.scrollTop>0||Date.now()-moved<700||!atRoot())return;t0=Date.now();y0=e.touches[0].clientY;x0=e.touches[0].clientX;pull=0;live=false},{passive:true});
   SC.addEventListener('touchmove',e=>{if(y0==null)return;const dy=e.touches[0].clientY-y0,dx=Math.abs(e.touches[0].clientX-x0);
     if(!live){if(dy<=0&&dx<4&&dy>-4)return;if(dy<=dx){y0=null;return}live=true}
-    pull=Math.max(0,Math.min(110,dy*.5));if(e.cancelable){e.preventDefault();SC.style.transform=pull?'translateY('+pull+'px)':''}show(pull)},{passive:false});
-  const end=c=>{if(y0==null)return;y0=null;if(!live)return;if(c||pull<NEED)return rest();
+    pull=Math.max(0,dy-FREE);const m=Math.max(0,Math.min(96,dy*.4));if(e.cancelable){e.preventDefault();SC.style.transform=m?'translateY('+m+'px)':''}show(pull)},{passive:false});
+  const end=c=>{if(y0==null)return;y0=null;if(!live)return;if(c||pull<NEED||Date.now()-t0<300)return rest(); /* et hurtigt svirp tæller ikke */
     SC.classList.add('back0');SC.style.transform='translateY(54px)';P.classList.add('spin');refresh().finally(rest)};
   SC.addEventListener('touchend',()=>end(false));SC.addEventListener('touchcancel',()=>end(true));
 }
